@@ -4,8 +4,7 @@ import org.bukkit.block.Sign;
 
 import com.khazovgames.questjobs.packets.PacketTitleData;
 
-import net.minecraft.server.v1_10_R1.ChatModifier;
-import net.minecraft.server.v1_10_R1.EnumChatFormat;
+import org.bukkit.ChatColor;
 
 public final class QuestUtils {
 
@@ -33,16 +32,12 @@ public final class QuestUtils {
 	}
 	
 	public static boolean isQuestSign(Sign sign) {
-		String firstLine = sign.getLine(0); 
+		String firstLine = sign.getSide(org.bukkit.block.sign.Side.FRONT).getLine(0); 
 		int questID = getQuestIDFromString(firstLine);
 		return questID != -1;
 	}
 	
-	public static PacketTitleData createTitle(String text, EnumChatFormat color) {
-		ChatModifier modifier = new ChatModifier();
-		modifier.setColor(color);
-		
-		PacketTitleData data = new PacketTitleData(text, modifier);
-		return data;
+	public static PacketTitleData createTitle(String text, ChatColor color) {
+		return new PacketTitleData(text, color);
 	}
 }

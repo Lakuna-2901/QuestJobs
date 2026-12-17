@@ -22,14 +22,14 @@ import net.md_5.bungee.api.ChatColor;
 public class PlayerDropInventoryItemEventListener implements Listener{
 
 	private ItemStack droppedItem;
-	private Inventory droppedFromInventory;
+	private String droppedFromInventoryTitle;
 	
 	@EventHandler
 	public void onPlayerDropInventoryItemEvent(InventoryClickEvent event) {
 		if((event.getAction() == InventoryAction.PLACE_ALL || event.getAction() == InventoryAction.DROP_ALL_CURSOR) && event.getCursor().getType() != Material.AIR) 
 		{
 			droppedItem = event.getCursor();
-			droppedFromInventory = event.getInventory();
+			droppedFromInventoryTitle = event.getView().getTitle();
 		}
 	}
 	
@@ -37,7 +37,7 @@ public class PlayerDropInventoryItemEventListener implements Listener{
 	public void onPlayerDropItem(PlayerDropItemEvent event) {
 		if(event.getItemDrop().getItemStack().equals(droppedItem)) 
 		{
-			if(droppedFromInventory.getName().contains(Constants.questLogInventoryName))
+			if(droppedFromInventoryTitle != null && droppedFromInventoryTitle.contains(Constants.questLogInventoryName))
 			{
 				if(droppedItem.getItemMeta() instanceof BookMeta)
 				{

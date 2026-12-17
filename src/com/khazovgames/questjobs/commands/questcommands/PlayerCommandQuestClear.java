@@ -36,7 +36,7 @@ public class PlayerCommandQuestClear extends PlayerCommandExecutor {
 					questInventory.ClearActive();
 				}
 				
-				PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+				PacketSender.SendPacket(player, chatData);
 				return true;
 			}
 		}

@@ -32,9 +32,9 @@ public class PlayerQuestSignInteractEventListener implements Listener {
 			Player player = event.getPlayer();
 			Block block = event.getClickedBlock();
 			
-			if(block.getType() == Material.WALL_SIGN || block.getType() == Material.SIGN_POST) {
+			if(org.bukkit.Tag.SIGNS.isTagged(block.getType())) {
 				Sign sign = (Sign)block.getState();
-				int questID = QuestUtils.getQuestIDFromString(sign.getLine(0));
+				int questID = QuestUtils.getQuestIDFromString(sign.getSide(org.bukkit.block.sign.Side.FRONT).getLine(0));
 				if(questID == -1)
 					return;
 				
@@ -52,7 +52,7 @@ public class PlayerQuestSignInteractEventListener implements Listener {
 				//If the quest failed to load from config as well, the quest doesn't exist, do nothing.
 				if(quest == null) {
 					chatData = new PacketChatData(ChatColor.GOLD + "A quest with ID " + questID + " was not created or could not be loaded.", EnumChatAction.ActionBar);
-					PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+					PacketSender.SendPacket(player, chatData);
 					return;
 				}
 				
@@ -74,7 +74,7 @@ public class PlayerQuestSignInteractEventListener implements Listener {
 					chatData = new PacketChatData(ChatColor.GOLD + "Quest in progress. See quest log (/quest).", EnumChatAction.ActionBar);
 				}
 				
-				PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+				PacketSender.SendPacket(player, chatData);
 			}
 		}
 	}

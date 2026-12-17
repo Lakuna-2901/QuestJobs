@@ -40,7 +40,7 @@ public class SignEventListener implements Listener {
 	@EventHandler
 	public void onSignBreakEvent(BlockBreakEvent event) {
 		Material blockType = event.getBlock().getType(); 
-		if(blockType == Material.WALL_SIGN || blockType == Material.SIGN_POST) 
+		if(org.bukkit.Tag.SIGNS.isTagged(blockType)) 
 		{
 			Sign sign = (Sign) event.getBlock().getState();
 			if(QuestUtils.isQuestSign(sign) && !event.getPlayer().hasPermission(Permissions.Create)) {

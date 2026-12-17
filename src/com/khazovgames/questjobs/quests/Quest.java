@@ -21,8 +21,7 @@ import com.khazovgames.questjobs.quests.rewards.QuestReward;
 import com.khazovgames.questjobs.quests.tasks.QuestTask;
 import com.khazovgames.questjobs.utils.SerializeField;
 
-import net.minecraft.server.v1_10_R1.ChatModifier;
-import net.minecraft.server.v1_10_R1.EnumChatFormat;
+import org.bukkit.ChatColor;
 
 public class Quest extends Observable implements Serializable, Comparable<Quest>{
 	

@@ -23,13 +23,13 @@ public class PlayerCommandQuestAbandon extends PlayerCommandExecutor {
 		
 		if(args.length < 2) {
 			chatData = new PacketChatData(ChatColor.YELLOW + "You need to provide the quest ID or name to abandon.", EnumChatAction.ActionBar);
-			PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+			PacketSender.SendPacket(player, chatData);
 			return false;
 		}
 		
 		if(!QuestInventoryManager.GetInstance().InventoryExists(player)) {
 			player.sendMessage(ChatColor.RED + "You do not have any quests in progress.");
-			PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+			PacketSender.SendPacket(player, chatData);
 			return false;
 		}
 		
@@ -37,7 +37,7 @@ public class PlayerCommandQuestAbandon extends PlayerCommandExecutor {
 		
 		if(questInventory.IsEmpty()) {
 			chatData = new PacketChatData(ChatColor.RED + "You do not have any quests in progress.", EnumChatAction.ActionBar);
-			PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+			PacketSender.SendPacket(player, chatData);
 			return false;
 		}
 		
@@ -51,7 +51,7 @@ public class PlayerCommandQuestAbandon extends PlayerCommandExecutor {
 		
 		if(quest == null) {
 			chatData = new PacketChatData(ChatColor.RED + "You do not have any quests in progress.", EnumChatAction.ActionBar);
-			PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+			PacketSender.SendPacket(player, chatData);
 			return false;
 		}
 		
@@ -59,14 +59,14 @@ public class PlayerCommandQuestAbandon extends PlayerCommandExecutor {
 			if(!QuestJobsConfig.GetInstance().GetConfig().getBoolean(QuestJobsConfig.ClearComplete))
 			{
 				chatData = new PacketChatData(ChatColor.YELLOW + "You may not abandon quests that you have already completed!", EnumChatAction.ActionBar);
-				PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+				PacketSender.SendPacket(player, chatData);
 				return false;
 			}
 		
 		questInventory.RemoveQuest(quest);
 		
 		chatData = new PacketChatData(ChatColor.GREEN + "You have successfully abandoned quest named " + quest.GetName() + "!", EnumChatAction.ActionBar);
-		PacketSender.SendPacket(player, PacketCreator.createChatPacket(chatData));
+		PacketSender.SendPacket(player, chatData);
 		
 		return true;
 	}

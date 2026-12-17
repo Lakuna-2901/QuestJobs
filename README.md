@@ -127,3 +127,9 @@ Quest progress tracking:
 ## Plugin release page
 
 https://www.spigotmc.org/resources/quest-jobs.25884/?__cf_chl_jschl_tk__=pmd_71b57e7fcaa37b35106158e230512576f17f956a-1628629951-0-gqNtZGzNAfijcnBszQi6
+
+
+## Paper 1.21.1 port (1.8-lakuna.1)
+
+Revival port of QuestJobs 1.8 to Paper 1.21.1 / Java 21 by Lakuna. 1.10 NMS packets replaced with Bukkit API (action bar via spigot chat, sendTitle, spawnParticle). Vault/Citizens are provided-scope soft-depends; Slimefun reward lookup is reflective so absence is safe. The Swing quest-editor GUI (external tool, openpojo) is excluded from the jar build; sources remain in the repo. Sign checks use Tag.SIGNS and the FRONT sign side. Bundled libs/ (old spigot/craftbukkit sources) and bin/ are not used by the build.
+Original license text is kept in the repository and bundled into the jar. Not yet verified on a real client.

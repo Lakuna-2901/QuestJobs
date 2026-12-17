@@ -23,8 +23,7 @@ import com.khazovgames.questjobs.quests.tasks.QuestTask;
 import com.khazovgames.questjobs.utils.DoubleDispatchObserver;
 import com.khazovgames.questjobs.utils.QuestUtils;
 
-import net.minecraft.server.v1_10_R1.EnumChatFormat;
-import net.minecraft.server.v1_10_R1.PacketPlayOutTitle.EnumTitleAction;
+import org.bukkit.ChatColor;
 
 public class QuestGUI extends DoubleDispatchObserver{
 
@@ -38,8 +37,7 @@ public class QuestGUI extends DoubleDispatchObserver{
 		Quest quest = event.getQuest();
 		Player owner = quest.GetOwner();
 		
-		PacketSender.SendPacket(owner, PacketCreator.createTitlePacket(QuestUtils.createTitle(quest.GetName(), EnumChatFormat.YELLOW), EnumTitleAction.TITLE, 60, 40, 30));
-		PacketSender.SendPacket(owner, PacketCreator.createTitlePacket(QuestUtils.createTitle("Complete", EnumChatFormat.GREEN), EnumTitleAction.SUBTITLE, 60, 40, 30));
+		PacketSender.SendTitle(owner, QuestUtils.createTitle(quest.GetName(), ChatColor.YELLOW), QuestUtils.createTitle("Complete", ChatColor.GREEN), 60, 40, 30);
 		
 		FireParticles fireParticles = new FireParticles(owner.getLocation(), 3, 1, 50);
 		PacketSender.SendPacketsInSequence(owner, fireParticles.generatePackets(), 1);
@@ -81,7 +79,7 @@ public class QuestGUI extends DoubleDispatchObserver{
 				@Override
 				public void run() {
 					PacketChatData chatData = new PacketChatData(ChatColor.GOLD + "This is a repeatable quest. You may complete it again.", EnumChatAction.ActionBar);
-					PacketSender.SendPacket(owner, PacketCreator.createChatPacket(chatData));
+					PacketSender.SendPacket(owner, chatData);
 				}
 				
 			}, 20);
@@ -90,8 +88,7 @@ public class QuestGUI extends DoubleDispatchObserver{
 	public void handle(QuestStartEvent event) {
 		Quest quest = event.getQuest();
 		Player owner = quest.GetOwner();
-		PacketSender.SendPacket(owner, PacketCreator.createTitlePacket(QuestUtils.createTitle(quest.GetName(), EnumChatFormat.YELLOW), EnumTitleAction.TITLE, 60, 40, 30));
-		PacketSender.SendPacket(owner, PacketCreator.createTitlePacket(QuestUtils.createTitle("Accepted", EnumChatFormat.GREEN), EnumTitleAction.SUBTITLE, 60, 40, 30));
+		PacketSender.SendTitle(owner, QuestUtils.createTitle(quest.GetName(), ChatColor.YELLOW), QuestUtils.createTitle("Accepted", ChatColor.GREEN), 60, 40, 30);
 		
 		owner.playSound(owner.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
 	}

@@ -8,8 +8,7 @@ import org.bukkit.Location;
 import com.khazovgames.questjobs.packets.PacketCreator;
 import com.khazovgames.questjobs.packets.PacketParticleData;
 
-import net.minecraft.server.v1_10_R1.EnumParticle;
-import net.minecraft.server.v1_10_R1.Packet;
+import org.bukkit.Particle;
 
 public class FireParticles {
 
@@ -25,15 +24,15 @@ public class FireParticles {
 		this.steps = steps;
 	}
 	
-	public List<Packet> generatePackets(){
-		ArrayList<Packet> packets = new ArrayList<>();
+	public List<PacketParticleData> generatePackets(){
+		ArrayList<PacketParticleData> packets = new ArrayList<>();
 		
 		for(float y = 0; y < height; y+=height/steps)
 		{
 			Location newLocation = location.clone();
 			newLocation.add(radius * Math.sin(2 * Math.PI * y), y, radius * Math.cos(2 * Math.PI * y));
-			PacketParticleData data = new PacketParticleData(EnumParticle.FLAME, newLocation, 0, 1);
-			packets.add(PacketCreator.createParticlePacket(data));
+			PacketParticleData data = new PacketParticleData(Particle.FLAME, newLocation, 0, 1);
+			packets.add(data);
 		}
 		
 		return packets;

@@ -1,22 +1,8 @@
 package com.khazovgames.questjobs.packets;
-
-import net.minecraft.server.v1_10_R1.ChatModifier;
-
-public class PacketTitleData extends PacketData{
-
-	private String text;
-	private ChatModifier chatModifier;
-	
-	public PacketTitleData(String text, ChatModifier chatModifier) {
-		this.text = text;
-		this.chatModifier = chatModifier;
-	}
-	
-	public String getText() {
-		return text;
-	}
-	
-	public ChatModifier getChatModifier() {
-		return chatModifier;
-	}
+import org.bukkit.ChatColor;
+public class PacketTitleData extends PacketData {
+    private final String text; private final ChatColor color;
+    public PacketTitleData(String text, ChatColor color) { this.text=text; this.color=color; }
+    public String getText() { return text; }
+    public ChatColor getColor() { return color; }
 }
