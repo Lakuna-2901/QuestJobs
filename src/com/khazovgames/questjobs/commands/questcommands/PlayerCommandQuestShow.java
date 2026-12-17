@@ -32,7 +32,7 @@ public class PlayerCommandQuestShow extends PlayerCommandExecutor {
 		
 		Collections.sort(quests);
 		
-		int nextMultipleOf9 = (int) (9 * Math.ceil(quests.size() / 9f));
+		int nextMultipleOf9 = Math.max(9, Math.min(54, (int) (9 * Math.ceil(quests.size() / 9f))));
 
 		String inventoryTitle = Constants.questLogInventoryName;
 		if(nextMultipleOf9 == 0) inventoryTitle += " - No Active Quests";
